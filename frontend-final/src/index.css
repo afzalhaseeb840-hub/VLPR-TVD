@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 200, 0, 0.9));
+  }
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.4));
+  }
+}
+
+.logo-glow {
+  animation: glow 3s infinite ease-in-out;
+}
+
+/* ===== WOW BACKGROUND ANIMATION ===== */
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0px); }
+}
+
+.wow-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.wow-bg::before,
+.wow-bg::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  animation: float 10s ease-in-out infinite;
+  z-index: 0;
+}
+
+.wow-bg::before {
+  background: #3b82f6;
+  top: -150px;
+  left: -150px;
+}
+
+.wow-bg::after {
+  background: #f59e0b;
+  bottom: -150px;
+  right: -150px;
+  animation-delay: 3s;
+}
+
+.wow-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* logo shine / flash sweep */
+.logo-flash { position: relative; overflow: hidden; }
+.logo-flash::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -150%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: logoSweep 3.5s ease-in-out infinite;
+}
+@keyframes logoSweep {
+  0%   { left: -150%; }
+  60%  { left: 150%; }
+  100% { left: 150%; }
+}
+
+/* ===== ANIMATED GLOWING BORDER (contact / login form) ===== */
+@keyframes borderFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.flash-border {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  background: linear-gradient(120deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+  background-size: 300% 300%;
+  animation: borderFlow 6s linear infinite;
+}
+.flash-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6);
+  background-size: 300% 300%;
+  filter: blur(16px);
+  opacity: 0.7;
+  z-index: -1;
+  animation: borderFlow 6s linear infinite;
+}
+.flash-border-inner {
+  border-radius: 1.1rem;
+  background: rgba(17, 24, 39, 0.92);
+  backdrop-filter: blur(10px);
+}

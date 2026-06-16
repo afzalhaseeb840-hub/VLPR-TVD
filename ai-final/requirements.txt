@@ -1,0 +1,8 @@
+# VLPR-TVD AI module
+ultralytics>=8.0
+easyocr>=1.7
+opencv-python>=4.8
+numpy>=1.24
+Pillow>=10.0
+pytesseract>=0.3.10   # optional fallback OCR (needs system tesseract)
+roboflow>=1.1         # only for training seatbelt.pt

@@ -1,0 +1,20 @@
+{
+  "folders": [
+    { "name": "backend",  "path": "backend-final" },
+    { "name": "frontend", "path": "frontend-final" },
+    { "name": "ai",       "path": "ai-final" },
+    { "name": "docs",     "path": "docs" }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "backend-final/.venv/bin/python",
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.pyc": true,
+      "**/node_modules": true,
+      "**/.venv": true
+    }
+  },
+  "extensions": {
+    "recommendations": ["ms-python.python", "dbaeumer.vscode-eslint"]
+  }
+}
